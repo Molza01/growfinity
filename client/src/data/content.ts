@@ -24,8 +24,8 @@ export const serviceCategories: ServiceCategory[] = [
     icon: Megaphone,
     items: [
       {
-        name: 'Meta Ads (Facebook & Instagram)',
-        description: 'Campaigns built around your audience, offer and budget, with creative and copy tested against each other.',
+        name: 'Meta Ads (Facebook, Instagram, WhatsApp & Threads)',
+        description: 'Campaigns across the whole Meta family — Facebook, Instagram, WhatsApp and Threads — built around your audience, offer and budget, with creative and copy tested against each other.',
       },
       {
         name: 'Google Ads',
@@ -38,6 +38,14 @@ export const serviceCategories: ServiceCategory[] = [
       {
         name: 'ChatGPT Ads',
         description: 'Advertising on ChatGPT, subject to advertiser eligibility and platform availability. We will tell you plainly whether your business qualifies.',
+      },
+      {
+        name: 'LinkedIn Marketing & Page Management',
+        description: 'Ads and content that reach HR, admin managers and corporate decision-makers. We manage your LinkedIn page with a day-wise content calendar: regular posts written, designed and published on schedule, plus special festive and occasion posts with proper captions, hashtags and creatives made for the moment.',
+      },
+      {
+        name: 'Creatives & Analytics',
+        description: 'Designed creatives, lead tracking and clear marketing reports that show what is working.',
       },
     ],
     benefits: ['Clear goals and a budget you control', 'Targeting matched to your real customers', 'Regular reporting in plain language', 'Ongoing optimisation, not set and forget'],
@@ -52,8 +60,10 @@ export const serviceCategories: ServiceCategory[] = [
     items: [
       { name: 'Instagram Account Management', description: 'Content planning, publishing and upkeep for your Instagram profile.' },
       { name: 'Facebook Page Management', description: 'Regular, well-presented posts and page upkeep for your Facebook audience.' },
+      { name: 'WhatsApp & Threads Presence', description: 'Messaging-ready content for WhatsApp broadcasts and Threads posts, kept consistent with your other channels.' },
       { name: 'LinkedIn Profile Management', description: 'A clear, credible personal profile for founders and leaders in B2B settings.' },
-      { name: 'LinkedIn Company Page Management', description: 'Company page content and presentation that supports your professional reputation.' },
+      { name: 'LinkedIn Company Page Management', description: 'Company page run with a day-wise content calendar: planned posts published on schedule, so your page stays active and professional.' },
+      { name: 'Festive & Occasion Posts', description: 'Special posters and ads for festivals and important days, complete with proper captions, hashtags and content planned around the calendar.' },
       { name: 'Social Media Poster Creation', description: 'Posters and post designs that follow your brand and make the message clear.' },
       { name: 'Static Image & Creative Design', description: 'Custom static creatives for posts, announcements, offers and campaigns.' },
       { name: 'Caption & Content Writing', description: 'Captions and written content in a tone that suits your business and audience.' },
@@ -96,20 +106,43 @@ export const serviceCategories: ServiceCategory[] = [
 ];
 
 export const whyChoose = [
-  { title: 'Client-focused solutions', text: 'We start with your business, your customers and your goals. Nothing is recommended just because it is trending.' },
+  { title: 'Partnership, not vendor', text: 'When we handle all your platforms, your business is our business too. Your growth is our growth.' },
+  { title: 'Outcome-first methodology', text: 'We understand your business outcomes before spending a rupee of ad budget, aligning every campaign with qualified leads and conversions.' },
+  { title: 'Built for conversions', text: 'We optimise for customers, not just clicks — like the 3.8% form conversion rate we achieved for a client, up from a ~1.2% baseline.' },
+  { title: 'Bi-weekly reporting, total transparency', text: 'Every two weeks you see what is working, what is not, and what we scale next: enquiry volume, lead quality, ad spend and next actions.' },
   { title: 'Creative execution', text: 'Posters, ad creatives and web layouts that look considered and carry your brand, not generic templates.' },
-  { title: 'Technology-driven approach', text: 'Modern tools for building, tracking and improving, so decisions rest on data rather than guesswork.' },
-  { title: 'Business-oriented strategies', text: 'Every activity ties back to something that matters to you: enquiries, visibility, sales or credibility.' },
-  { title: 'Scalable digital solutions', text: 'Start with what you need now. Websites and campaigns are built so you can add to them as you grow.' },
 ];
 
 export const processSteps = [
-  { title: 'Understand Your Requirements', text: 'We learn about your business, audience, goals and current online presence.' },
-  { title: 'Plan the Solution', text: 'We agree the scope, channels, timeline and budget before any work begins.' },
-  { title: 'Design and Develop', text: 'We create the designs, campaigns, content or website, with your feedback along the way.' },
-  { title: 'Execute and Deliver', text: 'We launch, publish or hand over, and check that everything works as planned.' },
-  { title: 'Support and Improve', text: 'We monitor results, fix what needs fixing and keep refining over time.' },
+  { title: 'Run Targeted Campaigns', text: 'Reach the right audience with Google, Meta, YouTube and LinkedIn ads.' },
+  { title: 'Qualify Leads', text: 'Filter genuinely interested prospects while your ads run, so your sales team talks to real buyers.' },
+  { title: 'Lead Conversion Process', text: 'We guide your team on a clear follow-up process to turn leads into customers.' },
+  { title: 'Track & Report', text: 'Clear bi-weekly reports with actionable insights on enquiries, lead quality and spend.' },
+  { title: 'Convert & Grow', text: 'Turn qualified leads into paying customers and scale what works.' },
 ];
+
+export const successStats = [
+  { value: '+139%', label: 'Organic impressions growth (3.4x) in just 1 week' },
+  { value: '3.8%', label: 'Form conversion rate, up from a ~1.2% baseline' },
+  { value: '16.11%', label: 'Google Ads CTR with 58.9% higher session engagement' },
+  { value: '30', label: 'Leads generated in a single day through Meta Ads' },
+];
+
+export const caseStudy = {
+  client: 'Softberry',
+  industry: 'Corporate Gifting, Printing, Branding & Business Solutions',
+  title: 'Corporate Lead Generation',
+  challenge:
+    'Softberry wanted to strengthen its online presence, reach potential corporate customers and generate business enquiries for its corporate gifting and business solutions.',
+  headlineStat: '30 leads',
+  headlineStatLabel: 'Generated in a single day through Meta Ads',
+  outcomes: [
+    '+139% organic impressions growth (3.4x) in just 1 week',
+    '3.8% form conversion rate, up from a ~1.2% baseline',
+    '16.11% Google Ads CTR with 58.9% higher session engagement',
+    '30 leads generated in a single day through Meta Ads',
+  ],
+};
 
 export const industries: { name: string; icon: LucideIcon }[] = [
   { name: 'Startups', icon: Rocket },

@@ -38,7 +38,7 @@ export default function Services() {
       <PageHero
         eyebrow="Services"
         title="Everything you need to grow your presence online"
-        lead="Four service areas that work on their own or together: advertising, social media, SEO and websites."
+        lead="Four service areas that work on their own or together: advertising, social media, SEO and websites — plus maintenance & support to keep everything running."
       />
 
       <nav aria-label="Service categories" className="sticky top-16 z-30 border-b border-line bg-paper/90 backdrop-blur md:top-20">

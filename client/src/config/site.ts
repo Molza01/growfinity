@@ -9,15 +9,15 @@ const digitsOnly = (v?: string) => (v ?? '').replace(/\D/g, '');
 export const site = {
   name: 'Growfinity',
   legalName: 'Grow Finity Digital Solutions',
-  tagline: 'Your Digital Growth Partner',
+  tagline: 'We don’t just work for you. We grow with you.',
   description:
-    'Growfinity is a digital marketing and web development agency helping startups, small businesses and growing organisations build a stronger online presence.',
+    'Your business is our business. Growfinity manages your ads, guides your lead conversion process and reports every two weeks — digital advertising, social media, SEO, websites and maintenance & support.',
   email: (env.VITE_CONTACT_EMAIL as string | undefined)?.trim() ?? '',
   phone: (env.VITE_CONTACT_PHONE as string | undefined)?.trim() ?? '',
   /** Country code + number, digits only. e.g. 919876543210 */
   whatsappNumber: digitsOnly(env.VITE_WHATSAPP_NUMBER as string | undefined),
   whatsappMessage:
-    "Hello! I visited Grow Finity Digital Solutions and I'm interested in your services. Could you please share more details?",
+    "Hello! I visited Growfinity Digital Solutions and I'm interested in your services. Could you please share more details?",
 };
 
 export const whatsappUrl = site.whatsappNumber

@@ -10,6 +10,7 @@ import { SectionHeading } from '@/components/SectionHeading';
 import { EmptyState } from '@/components/EmptyState';
 import { Button } from '@/components/Button';
 import { FinalCTA } from '@/components/sections/FinalCTA';
+import { StatsBand } from '@/components/sections/StatsBand';
 
 export default function About() {
   usePageMeta(PAGE_META['/about']);
@@ -17,8 +18,8 @@ export default function About() {
     <>
       <PageHero
         eyebrow="About us"
-        title={<>A digital growth partner for businesses that are ready to be seen.</>}
-        lead="Growfinity helps businesses build their online presence, reach potential customers and establish a strong digital identity."
+        title={<>We don&rsquo;t just work for you. We grow with you.</>}
+        lead="Your business is our business. We manage your ads, guide your lead conversion process and report every two weeks, as partners invested in your growth."
       />
 
       {/* Who we are */}
@@ -28,16 +29,18 @@ export default function About() {
         </Reveal>
         <Reveal delay={0.1} className="space-y-6 text-[1.05rem] leading-relaxed text-slate lg:col-span-7">
           <p>
-            Growfinity (Grow Finity Digital Solutions) is a digital marketing and web development agency. We offer digital advertising, social media management, SEO and website development.
+            Growfinity (Grow Finity Digital Solutions) is a digital marketing and web development agency. We offer digital advertising, social media management, SEO optimization, website development and ongoing maintenance &amp; support.
           </p>
           <p>
-            Our clients are mostly B2B: startups, small and mid-sized businesses, local businesses and growing organisations. They come to us because they want a stronger presence online and would rather work with one team than coordinate several.
+            When we handle all your platforms, your business is our business too. Your growth is our growth. Our clients come to us because they want a stronger presence online and would rather grow with one invested partner than coordinate several vendors.
           </p>
           <p>
-            We combine creative thinking with technology and a practical view of what a business actually needs, so the work we deliver is useful as well as good-looking.
+            We follow an outcome-first methodology: we understand your business outcomes before spending a rupee of ad budget, aligning every campaign with qualified leads and conversions — and we report every two weeks so you always know what is working.
           </p>
         </Reveal>
       </section>
+
+      <StatsBand />
 
       {/* Mission and vision */}
       <section className="container-x grid gap-5 pb-24 md:grid-cols-2 lg:pb-28">

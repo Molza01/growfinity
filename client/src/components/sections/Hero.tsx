@@ -2,8 +2,8 @@ import { motion } from 'framer-motion';
 import { Button } from '../Button';
 import { OrbitGraphic } from '../OrbitGraphic';
 
-const headline = ['Build', 'a', 'digital', 'presence', 'that'];
-const accent = ['keeps', 'growing.'];
+const headline = ['We', "don't", 'just', 'work', 'for', 'you.'];
+const accent = ['We', 'grow', 'with', 'you.'];
 
 export function Hero() {
   return (
@@ -44,7 +44,7 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.75 }}
             className="mt-7 max-w-xl text-lg leading-relaxed text-mist"
           >
-            Growfinity is your digital growth partner. We run advertising, manage social media, improve search visibility and build websites for businesses that want to be found online.
+            Your business is our business. We manage your ads, guide your lead conversion process and report every two weeks, as partners invested in your growth.
           </motion.p>
 
           <motion.div
@@ -68,7 +68,7 @@ export function Hero() {
             className="mt-12 flex flex-wrap gap-x-7 gap-y-2 text-sm text-mist"
             aria-label="What we do"
           >
-            {['Advertising', 'Social media', 'SEO', 'Websites'].map((t) => (
+            {['Advertising', 'Social media', 'SEO', 'Websites', 'Maintenance'].map((t) => (
               <li key={t} className="flex items-center gap-2">
                 <span className="size-1 rounded-full bg-mint" aria-hidden="true" />
                 {t}

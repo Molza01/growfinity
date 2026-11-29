@@ -104,7 +104,7 @@ export function Footer() {
           <p>
             &copy; {new Date().getFullYear()} {site.legalName}. All rights reserved.
           </p>
-          <p>Your Digital Growth Partner</p>
+          <p>{site.tagline}</p>
         </div>
       </div>
     </footer>

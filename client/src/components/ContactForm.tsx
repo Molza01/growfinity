@@ -9,8 +9,8 @@ import { cn } from '@/lib/utils';
 
 const inputCls = (invalid: boolean) =>
   cn(
-    'w-full rounded-xl border bg-white px-4 py-3.5 text-[0.97rem] text-ink placeholder:text-slate/60 transition-colors focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/15',
-    invalid ? 'border-red-500' : 'border-line hover:border-ink/30',
+    'w-full rounded-xl border bg-white/80 px-4 py-3.5 text-[0.97rem] text-ink placeholder:text-slate/60 shadow-sm backdrop-blur-sm transition-all duration-300 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/15 hover:-translate-y-0.5 hover:border-brand/40 hover:bg-white hover:shadow-md',
+    invalid ? 'border-red-500' : 'border-line',
   );
 
 function Field({ id, label, optional, error, children }: { id: string; label: string; optional?: boolean; error?: string; children: React.ReactNode }) {
@@ -94,20 +94,66 @@ export function ContactForm() {
   const err = (k: keyof ContactInput) => errors[k]?.message as string | undefined;
   const aria = (k: keyof ContactInput) => ({ 'aria-invalid': !!errors[k], 'aria-describedby': errors[k] ? `${k}-error` : undefined });
 
+  const sanitizeName = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const clean = e.target.value.replace(/[^\p{L}\s'.\-]/gu, '').slice(0, 100);
+    e.target.value = clean;
+    setValue('name', clean);
+  };
+
+  const sanitizePhone = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const clean = e.target.value
+      .replace(/[^0-9+\-(). ]/g, '')
+      .replace(/(?!^)\+/g, '')
+      .slice(0, 20);
+    e.target.value = clean;
+    setValue('phone', clean);
+  };
+
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="rounded-3xl border border-line bg-white p-6 shadow-[0_30px_60px_-40px_rgba(20,24,46,0.4)] sm:p-9">
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      noValidate
+      className="group relative overflow-hidden rounded-3xl border border-white/70 bg-white/55 p-6 shadow-[0_30px_70px_-35px_rgba(20,24,46,0.45)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 hover:border-brand/40 hover:bg-white/70 hover:shadow-[0_40px_90px_-35px_rgba(117,87,232,0.45)] sm:p-9"
+    >
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand/50 to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-100"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/50 to-transparent transition-transform duration-[1200ms] ease-out group-hover:translate-x-full"
+      />
+      <div className="relative">
       <div className="grid gap-5 sm:grid-cols-2">
         <Field id="name" label="Full name" error={err('name')}>
-          <input id="name" autoComplete="name" placeholder="Your full name" className={inputCls(!!errors.name)} {...aria('name')} {...register('name')} />
+          <input
+            id="name"
+            autoComplete="name"
+            placeholder="Your full name"
+            maxLength={100}
+            className={inputCls(!!errors.name)}
+            {...aria('name')}
+            {...register('name', { onChange: sanitizeName })}
+          />
         </Field>
         <Field id="email" label="Email address" error={err('email')}>
-          <input id="email" type="email" autoComplete="email" placeholder="you@company.com" className={inputCls(!!errors.email)} {...aria('email')} {...register('email')} />
+          <input id="email" type="email" autoComplete="email" placeholder="you@company.com" maxLength={160} className={inputCls(!!errors.email)} {...aria('email')} {...register('email')} />
         </Field>
         <Field id="phone" label="Phone number" error={err('phone')}>
-          <input id="phone" type="tel" autoComplete="tel" placeholder="+00 00000 00000" className={inputCls(!!errors.phone)} {...aria('phone')} {...register('phone')} />
+          <input
+            id="phone"
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            placeholder="+00 00000 00000"
+            maxLength={20}
+            className={inputCls(!!errors.phone)}
+            {...aria('phone')}
+            {...register('phone', { onChange: sanitizePhone })}
+          />
         </Field>
         <Field id="company" label="Company name" optional error={err('company')}>
-          <input id="company" autoComplete="organization" placeholder="Your company" className={inputCls(!!errors.company)} {...aria('company')} {...register('company')} />
+          <input id="company" autoComplete="organization" placeholder="Your company" maxLength={120} className={inputCls(!!errors.company)} {...aria('company')} {...register('company')} />
         </Field>
       </div>
 
@@ -131,7 +177,7 @@ export function ContactForm() {
 
       <div className="mt-5">
         <Field id="message" label="Project requirements / message" error={err('message')}>
-          <textarea id="message" rows={5} placeholder="Tell us about your business and what you are looking for." className={cn(inputCls(!!errors.message), 'resize-y')} {...aria('message')} {...register('message')} />
+          <textarea id="message" rows={5} maxLength={3000} placeholder="Tell us about your business and what you are looking for." className={cn(inputCls(!!errors.message), 'resize-y')} {...aria('message')} {...register('message')} />
         </Field>
       </div>
 
@@ -151,7 +197,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="group mt-7 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-brand px-8 py-4 font-display font-semibold text-white shadow-[0_10px_28px_-10px_rgba(117,87,232,0.7)] transition-all hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+        className="group/btn mt-7 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-brand px-8 py-4 font-display font-semibold text-white shadow-[0_10px_28px_-10px_rgba(117,87,232,0.7)] transition-all hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
       >
         {isSubmitting ? (
           <>
@@ -159,10 +205,11 @@ export function ContactForm() {
           </>
         ) : (
           <>
-            Send message <Send className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            Send message <Send className="size-4 transition-transform group-hover/btn:translate-x-1" aria-hidden="true" />
           </>
         )}
       </button>
+      </div>
     </form>
   );
 }

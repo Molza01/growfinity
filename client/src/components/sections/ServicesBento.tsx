@@ -7,8 +7,8 @@ import { Reveal } from '../Reveal';
 import { AdsVisual, SeoVisual, SocialVisual, WebVisual } from '../visuals';
 
 const chips = {
-  'digital-advertising': ['Meta Ads', 'Google Ads', 'YouTube Ads', 'ChatGPT Ads'],
-  'website-development': ['Business', 'E-commerce', 'Healthcare', 'Hospitality'],
+  'digital-advertising': ['Meta Ads', 'Google Ads', 'YouTube Ads', 'LinkedIn'],
+  'website-development': ['Business', 'Custom', 'E-commerce', 'Maintenance'],
 } as const;
 
 function Tile({ slug, className, tone, children }: { slug: string; className: string; tone: string; children: React.ReactNode }) {

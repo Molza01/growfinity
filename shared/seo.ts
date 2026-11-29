@@ -9,19 +9,19 @@ export interface PageMeta {
 /** Static page metadata. Used by the React app and injected by the server for crawlers. */
 export const PAGE_META: Record<string, PageMeta> = {
   '/': {
-    title: 'Growfinity | Your Digital Growth Partner',
+    title: 'Growfinity | We Don’t Just Work For You. We Grow With You.',
     description:
-      'Growfinity helps businesses grow online with digital advertising, social media management, SEO and website development.',
+      'Your business is our business. Growfinity manages your ads, guides your lead conversion process and reports bi-weekly — digital advertising, social media, SEO, websites and maintenance & support.',
   },
   '/about': {
-    title: 'About Growfinity | Digital Marketing & Web Development',
+    title: 'About Growfinity | Your Growth Is Our Growth',
     description:
-      'Meet Growfinity: a digital marketing and web development agency helping startups, SMEs and local businesses build a stronger online presence.',
+      'Meet Growfinity: a digital marketing and web development agency working as your growth partner, not just a vendor. Outcome-first campaigns, bi-weekly reports, websites and maintenance & support.',
   },
   '/services': {
     title: 'Services | Ads, Social Media, SEO & Websites | Growfinity',
     description:
-      'Digital advertising, social media management, SEO optimization and website development for growing businesses.',
+      'Meta ads (Facebook, Instagram, WhatsApp & Threads), Google, YouTube, ChatGPT and LinkedIn advertising, social media management with day-wise content and festive posts, SEO optimization, custom website development and maintenance & support.',
   },
   '/blog': {
     title: 'Blog | Growfinity',
